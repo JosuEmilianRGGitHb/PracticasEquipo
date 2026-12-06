@@ -1,0 +1,24 @@
+[3.645s] Invoking command in '/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/josu/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics/build --no-deps symlink_data
+[3.960s] running develop
+[4.188s] running egg_info
+[4.188s] creating robot_kinematics.egg-info
+[4.213s] writing robot_kinematics.egg-info/PKG-INFO
+[4.213s] writing dependency_links to robot_kinematics.egg-info/dependency_links.txt
+[4.214s] writing entry points to robot_kinematics.egg-info/entry_points.txt
+[4.214s] writing requirements to robot_kinematics.egg-info/requires.txt
+[4.214s] writing top-level names to robot_kinematics.egg-info/top_level.txt
+[4.214s] writing manifest file 'robot_kinematics.egg-info/SOURCES.txt'
+[4.264s] reading manifest file 'robot_kinematics.egg-info/SOURCES.txt'
+[4.265s] writing manifest file 'robot_kinematics.egg-info/SOURCES.txt'
+[4.288s] running build_ext
+[4.288s] Creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/lib/python3.12/site-packages/robot-kinematics.egg-link (link to .)
+[4.289s] Installing trajectory_publisher script to /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/lib/robot_kinematics
+[4.289s] 
+[4.289s] Installed /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics
+[4.289s] running symlink_data
+[4.289s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/share/ament_index
+[4.289s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/share/ament_index/resource_index
+[4.289s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/share/ament_index/resource_index/packages
+[4.290s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics/resource/robot_kinematics -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/share/ament_index/resource_index/packages
+[4.290s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics/package.xml -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/share/robot_kinematics
+[4.327s] Invoked command in '/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_kinematics/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/josu/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_kinematics/build --no-deps symlink_data

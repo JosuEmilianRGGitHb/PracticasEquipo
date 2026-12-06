@@ -1,0 +1,1 @@
+/home/josu/Dev/PracticasEquipo/Proyecto/robot_ws/build/robot_bringup/launch/rviz_bringup_2.launch.py

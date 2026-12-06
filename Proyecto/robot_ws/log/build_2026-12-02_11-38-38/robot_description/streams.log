@@ -1,0 +1,30 @@
+[3.803s] Invoking command in '/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/josu/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/build --no-deps symlink_data
+[4.142s] running develop
+[4.269s] running egg_info
+[4.269s] creating robot_description.egg-info
+[4.280s] writing robot_description.egg-info/PKG-INFO
+[4.281s] writing dependency_links to robot_description.egg-info/dependency_links.txt
+[4.281s] writing requirements to robot_description.egg-info/requires.txt
+[4.281s] writing top-level names to robot_description.egg-info/top_level.txt
+[4.281s] writing manifest file 'robot_description.egg-info/SOURCES.txt'
+[4.306s] reading manifest file 'robot_description.egg-info/SOURCES.txt'
+[4.306s] writing manifest file 'robot_description.egg-info/SOURCES.txt'
+[4.319s] running build_ext
+[4.319s] Creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/lib/python3.12/site-packages/robot-description.egg-link (link to .)
+[4.320s] 
+[4.320s] Installed /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description
+[4.321s] running symlink_data
+[4.321s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index
+[4.321s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index/resource_index
+[4.321s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index/resource_index/packages
+[4.321s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/resource/robot_description -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/ament_index/resource_index/packages
+[4.321s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/package.xml -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description
+[4.321s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/rviz
+[4.321s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/rviz/rviz.conf.rviz -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/rviz
+[4.321s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[4.322s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/urdf/robot_rrr.urdf -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[4.322s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/urdf/robot_rrr_2.urdf -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[4.322s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/urdf/robot_rrr_3.urdf -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/urdf
+[4.322s] creating /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/meshes
+[4.322s] symbolically linking /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/meshes/link.stl -> /home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/share/robot_description/meshes
+[4.348s] Invoked command in '/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PS1=(EntornoROS) \[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/josu/Dev/Semestre-2027-1/Python/robot_ws/install/robot_description/lib/python3.12/site-packages:${PYTHONPATH} VIRTUAL_ENV_PROMPT=(EntornoROS) /home/josu/Dev/Python/EntornoROS/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/josu/Dev/Semestre-2027-1/Python/robot_ws/build/robot_description/build --no-deps symlink_data
