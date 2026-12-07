@@ -6,6 +6,7 @@ from launch.substitutions import Command
 from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
+  """Lanza robot_state_publisher, joint_state_publisher_gui y RViz con robot_rrr.urdf."""
   # Ruta del paquete robot_description
   description_path = get_package_share_directory(
     "robot_description"

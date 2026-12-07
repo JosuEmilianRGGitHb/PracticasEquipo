@@ -179,6 +179,7 @@ class Robot:
         self.t_m = t_m
 
     def imp_tray(self):
+        """Grafica la trayectoria cartesiana (x, z y orientación beta) del efector final."""
         """Grafica las posiciones X, Z y la orientación del efector final."""
         fig, (x_g, z_g, be_g) = plt.subplots(nrows=1, ncols=3)
         fig.suptitle("Posiciones del efector final")
@@ -191,6 +192,7 @@ class Robot:
         plt.show()
 
     def imp_junt(self):
+        """Grafica la evolución temporal de las posiciones articulares de las tres juntas."""
         """Grafica las posiciones angulares de las tres juntas."""
         fig, (th1_g, th2_g, th3_g) = plt.subplots(nrows=1, ncols=3)
         fig.suptitle("Posiciones de las juntas")
@@ -203,6 +205,7 @@ class Robot:
         plt.show()
 
     def _pos(self, x=0, y=0, z=0):
+        """Construye un vector columna de posición (x, y, z)."""
         """Construye un vector columna que representa una posición 3D."""
         pos = Matrix([[x], [y], [z]])
         return pos

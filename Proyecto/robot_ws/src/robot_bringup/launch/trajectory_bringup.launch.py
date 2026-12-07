@@ -6,6 +6,7 @@ from launch.substitutions import Command
 from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
+  """Lanza RViz, robot_state_publisher, el nodo de cinemática y el nodo de hardware."""
   # Ruta del paquete robot_description
   description_path = get_package_share_directory(
     "robot_description"
