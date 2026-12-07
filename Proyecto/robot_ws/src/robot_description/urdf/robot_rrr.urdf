@@ -1,71 +1,76 @@
 <robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!--Descripción de los eslabones-->
+
+  <!-- ESLABONES: cada link representa una pieza rigida del robot.
+       La geometria visual define su forma, dimensiones y apariencia. -->
+
+  <!-- Base fija: caja de 0.5 x 0.5 x 0.1 m. El origen visual
+       se desplaza -0.05 m en Z para situar su cara superior en Z=0. -->
   <link name="base_link">
     <visual>
-      <geometry>
-        <box size="0.5 0.5 0.1"/>
-      </geometry>
+      <geometry><box size="0.5 0.5 0.1"/></geometry>
       <origin xyz="0 0 -0.05"/>
-      <material name="black">
-        <color rgba="0 0 0 0.5"/>
-      </material>
+      <material name="black"><color rgba="0 0 0 0.5"/></material>
     </visual>
   </link>
 
+  <!-- Primer eslabon movil, unido a la base. -->
   <link name="shoulder_link">
     <visual>
-      <geometry>
-        <box size="0.3 0.05 0.05"/>
-      </geometry>
+      <geometry><box size="0.3 0.05 0.05"/></geometry>
       <origin xyz="0.15 0 0"/>
-      <material name="cyan">
-        <color rgba="0 1 1 1"/>
-      </material>
-    </visual>
-  </link>
-  <link name="arm_link">
-    <visual>
-      <geometry>
-        <box size="0.3 0.05 0.05"/>
-      </geometry>
-      <origin xyz="0.15 0 0"/>
-      <material name="magenta">
-        <color rgba="1 0 1 1"/>
-      </material>
-    </visual>
-  </link>
-  <link name="forearm_link">
-    <visual>
-      <geometry>
-        <box size="0.3 0.05 0.05"/>
-      </geometry>
-      <origin xyz="0.15 0 0"/>
-      <material name="yellow">
-        <color rgba="1 1 0 1"/>
-      </material>
+      <material name="cyan"><color rgba="0 1 1 1"/></material>
     </visual>
   </link>
 
-  <!--Descripción de las juntas-->
-  <joint name="shoulder_joint" type="revolute"> <!--tipo de junta: revolute, prismatic, fixed-->
+  <!-- Segundo eslabon movil, conectado al hombro. -->
+  <link name="arm_link">
+    <visual>
+      <geometry><box size="0.3 0.05 0.05"/></geometry>
+      <origin xyz="0.15 0 0"/>
+      <material name="magenta"><color rgba="1 0 1 1"/></material>
+    </visual>
+  </link>
+
+  <!-- Tercer eslabon movil, ubicado al final del brazo. -->
+  <link name="forearm_link">
+    <visual>
+      <geometry><box size="0.3 0.05 0.05"/></geometry>
+      <origin xyz="0.15 0 0"/>
+      <material name="yellow"><color rgba="1 1 0 1"/></material>
+    </visual>
+  </link>
+
+  <!-- JUNTAS: conectan los eslabones y definen su movimiento.
+       Las tres son revolutas y giran alrededor del eje local Z. -->
+
+  <!-- Hombro: conecta la base con el primer eslabon.
+       origin establece la posicion y orientacion de la junta. -->
+  <joint name="shoulder_joint" type="revolute">
     <parent link="base_link"/>
     <child link="shoulder_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
-    <origin rpy="1.57 0 0" xyz="0 0 0"/> <!--roll, pitch, yaw-->
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
+    <origin rpy="1.57 0 0" xyz="0 0 0"/>
   </joint>
-  <joint name="arm_joint" type="revolute"> <!--tipo de junta: revolute, prismatic, fixed-->
+
+  <!-- Segunda junta: conecta el hombro con el brazo, a 0.3 m
+       sobre el eje X del eslabon padre. -->
+  <joint name="arm_joint" type="revolute">
     <parent link="shoulder_link"/>
     <child link="arm_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
     <origin xyz="0.3 0 0" rpy="0 0 0"/>
   </joint>
-  <joint name="forearm_joint" type="revolute"> <!--tipo de junta: revolute, prismatic, fixed-->
+
+  <!-- Tercera junta: conecta el brazo con el antebrazo.
+       Al no especificar rpy, la orientacion relativa es la identidad. -->
+  <joint name="forearm_joint" type="revolute">
     <parent link="arm_link"/>
     <child link="forearm_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
+    <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
     <origin xyz="0.3 0 0"/>
   </joint>
+
 </robot>

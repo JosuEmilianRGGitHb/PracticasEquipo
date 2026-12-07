@@ -1,54 +1,58 @@
+
 <robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <!--Propiedades-->
+
+  <!-- PROPIEDADES: valores reutilizables dentro de Xacro.
+       En este archivo length y width se declaran, aunque no se
+       referencian directamente en las macros o instancias. -->
   <xacro:property name="length" value="0.3"/>
   <xacro:property name="width" value="0.05"/>
-  <!--Materiales-->
-  <material name="black">
-    <color rgba="0 0 0 1"/>
-  </material>
-  <material name="cyan">
-    <color rgba="0 1 1 1"/>
-  </material>
-  <material name="magenta">
-    <color rgba="1 0 1 1"/>
-  </material>
-  <material name="yellow">
-    <color rgba="1 1 0 1"/>
-  </material>
-  
-  <!--Macros-->
-  <!--Eslabones-->
+
+  <!-- MATERIALES: colores RGBA que se pueden asignar a los links. -->
+  <material name="black"><color rgba="0 0 0 1"/></material>
+  <material name="cyan"><color rgba="0 1 1 1"/></material>
+  <material name="magenta"><color rgba="1 0 1 1"/></material>
+  <material name="yellow"><color rgba="1 1 0 1"/></material>
+
+  <!-- MACROS: plantillas reutilizables para generar elementos URDF.
+       Permiten reducir codigo repetido y parametrizar cada elemento. -->
+
+  <!-- Plantilla para un eslabon con geometria de caja.
+       name: nombre del link; box: dimensiones; xyz/rpy: origen visual;
+       material: material que se asigna a la geometria. -->
   <xacro:macro name="link_macro" params="name box:='0 0 0' xyz:='0 0 0' rpy:='0 0 0' material:='black'">
     <link name="${name}">
-    <visual>
-      <geometry>
-        <box size="${box}"/>
-      </geometry>
-      <origin xyz="${xyz}" rpy="${rpy}"/>
-      <material name="${material}"/>
-    </visual>
-  </link>
+      <visual>
+        <geometry><box size="${box}"/></geometry>
+        <origin xyz="${xyz}" rpy="${rpy}"/>
+        <material name="${material}"/>
+      </visual>
+    </link>
   </xacro:macro>
-  
-  <!--Juntas-->
+
+  <!-- Plantilla para una junta. Recibe sus nombres, tipo, link padre
+       e hijo, y la orientacion/posicion de su origen. En este modelo
+       el eje es Z y los limites se mantienen iguales para cada junta. -->
   <xacro:macro name="joint_macro" params="name type parent child rpy xyz">
-  <joint name="${name}" type="${type}"> 
-    <parent link="${parent}"/>
-    <child link="${child}"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-3.14" upper ="3.14" effort="10.0" velocity="10.0"/>
-    <origin rpy="${rpy}" xyz="${xyz}"/> 
-  </joint>
+    <joint name="${name}" type="${type}">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="-3.14" upper="3.14" effort="10.0" velocity="10.0"/>
+      <origin rpy="${rpy}" xyz="${xyz}"/>
+    </joint>
   </xacro:macro>
-  
-  <!--Eslabones-->
-  <xacro:link_macro name="base_link"      box="0.5 0.5 0.1"   xyz="0 0 -0.05" material="black"/>
-  <xacro:link_macro name="shoulder_link"  box="0.3 0.05 0.05" xyz="0.15 0 0"  material="cyan"/>
-  <xacro:link_macro name="arm_link"       box="0.3 0.05 0.05" xyz="0.15 0 0"  material="magenta"/>
-  <xacro:link_macro name="forearm_link"   box="0.3 0.05 0.05" xyz="0.15 0 0"  material="yellow"/>
-  <!--Juntas-->
-  <xacro:joint_macro name="shoulder_joint"  type="revolute" parent="base_link"      child="shoulder_link" rpy="1.57 0 0"  xyz="0 0 0"/>
-  <xacro:joint_macro name="arm_joint"       type="revolute" parent="shoulder_link"  child="arm_link"      rpy="0 0 0"     xyz="0.3 0 0"/>
-  <xacro:joint_macro name="forearm_joint"   type="revolute" parent="arm_link"       child="forearm_link"  rpy="0 0 0"     xyz="0.3 0 0"/>
+
+  <!-- INSTANCIAS DE ESLABONES: cada llamada a link_macro crea un
+       link con sus dimensiones, desplazamiento visual y color. -->
+  <xacro:link_macro name="base_link" box="0.5 0.5 0.1" xyz="0 0 -0.05" material="black"/>
+  <xacro:link_macro name="shoulder_link" box="0.3 0.05 0.05" xyz="0.15 0 0" material="cyan"/>
+  <xacro:link_macro name="arm_link" box="0.3 0.05 0.05" xyz="0.15 0 0" material="magenta"/>
+  <xacro:link_macro name="forearm_link" box="0.3 0.05 0.05" xyz="0.15 0 0" material="yellow"/>
+
+  <!-- INSTANCIAS DE JUNTAS: se conserva la cadena cinemática RRR:
+       base-hombro, hombro-brazo y brazo-antebrazo. -->
+  <xacro:joint_macro name="shoulder_joint" type="revolute" parent="base_link" child="shoulder_link" rpy="1.57 0 0" xyz="0 0 0"/>
+  <xacro:joint_macro name="arm_joint" type="revolute" parent="shoulder_link" child="arm_link" rpy="0 0 0" xyz="0.3 0 0"/>
+  <xacro:joint_macro name="forearm_joint" type="revolute" parent="arm_link" child="forearm_link" rpy="0 0 0" xyz="0.3 0 0"/>
 
 </robot>
