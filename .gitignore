@@ -1,3 +1,10 @@
 **/.ipynb_checkpoints/
 __pycache__/
 *.py[cod]
+
+# Artefactos de compilación ROS 2 / colcon
+Proyecto/robot_ws/build/
+Proyecto/robot_ws/install/
+Proyecto/robot_ws/log/
+**/__pycache__/
+*.pyc
