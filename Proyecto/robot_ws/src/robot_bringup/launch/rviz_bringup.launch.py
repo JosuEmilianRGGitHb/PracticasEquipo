@@ -36,15 +36,21 @@ def generate_launch_description():
   # Procesa el archivo URDF mediante Xacro. El resultado se prepara
   # como una cadena de texto para el parametro robot_description.
   urdf_xacro = Command(["xacro ", urdf_path])
+<<<<<<< HEAD
   # Crea un diccionario de parámetros que contiene la descripción
   # URDF del robot como texto
+=======
+>>>>>>> fa4be338e9fd16c00f1635f4e71ee6f6cbd961c8
   urdf_param = {
     "robot_description":
       ParameterValue(urdf_xacro, value_type=str)
   }
 
+<<<<<<< HEAD
   # ==================== NODOS ====================
 
+=======
+>>>>>>> fa4be338e9fd16c00f1635f4e71ee6f6cbd961c8
   # Nodo de RViz: abre la herramienta de visualizacion y carga
   # el archivo de configuracion especificado mediante el argumento -d.
   rviz_node = Node(
@@ -55,15 +61,24 @@ def generate_launch_description():
 
   # Robot State Publisher: recibe la descripcion del robot y publica
   # las transformaciones entre los eslabones a partir de los estados
+<<<<<<< HEAD
   # de las juntas.
+=======
+  # de las articulaciones.
+>>>>>>> fa4be338e9fd16c00f1635f4e71ee6f6cbd961c8
   robot_description_node = Node(
     package="robot_state_publisher",
     executable="robot_state_publisher",
     parameters=[urdf_param]
   )
 
+<<<<<<< HEAD
   # Joint State Publisher GUI:  Interfaz que permite modificar manualmente 
   # los ángulos de las juntas y publicarlos mediante el tópico /joint_states.
+=======
+  # Joint State Publisher GUI: proporciona controles graficos para
+  # modificar manualmente los angulos de las articulaciones.
+>>>>>>> fa4be338e9fd16c00f1635f4e71ee6f6cbd961c8
   joint_publisher_node = Node(
     package="joint_state_publisher_gui",
     executable="joint_state_publisher_gui"
@@ -75,6 +90,10 @@ def generate_launch_description():
     robot_description_node,
     joint_publisher_node
   ])
+<<<<<<< HEAD
   
 # Devuelve las acciones que ejecutará el sistema launch de ROS2
+=======
+
+>>>>>>> fa4be338e9fd16c00f1635f4e71ee6f6cbd961c8
   return launch_description

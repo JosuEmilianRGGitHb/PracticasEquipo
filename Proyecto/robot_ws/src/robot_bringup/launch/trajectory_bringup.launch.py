@@ -20,6 +20,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 def generate_launch_description():
   """
   Configura e inicia los nodos necesarios para gener trayectorias,
+  Configura e inicia los nodos necesarios para calcular trayectorias,
   publicar referencias articulares y visualizar el robot RRR.
   """
 
