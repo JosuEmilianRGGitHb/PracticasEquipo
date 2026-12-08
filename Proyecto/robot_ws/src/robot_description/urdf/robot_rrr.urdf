@@ -1,9 +1,12 @@
 <robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- ESLABONES: cada link representa una pieza rigida del robot.
-       La geometria visual define su forma, dimensiones y apariencia. -->
+    <!-- =====================================================
+       DESCRIPCIÓN DE LOS ESLABONES:
+       Cada link representa una pieza rigida del robot.
+       La geometria visual define su forma, dimensiones y apariencia.
+    ===================================================== -->
 
-  <!-- Base fija: caja de 0.5 x 0.5 x 0.1 m. El origen visual
+  <!-- Base fija del robot: caja de 0.5 x 0.5 x 0.1 m. El origen visual
        se desplaza -0.05 m en Z para situar su cara superior en Z=0. -->
   <link name="base_link">
     <visual>
@@ -13,7 +16,10 @@
     </visual>
   </link>
 
-  <!-- Primer eslabon movil, unido a la base. -->
+  <!-- Primer eslabón: hombro.
+      Tiene una longitud de 0.3 m y una sección transversal cuadrada de 0.05 x 0.05 m.
+      Su geometría se desplaza 0.15 m sobre el eje X local para que el origen coincida 
+      con uno de sus extremos. -->
   <link name="shoulder_link">
     <visual>
       <geometry><box size="0.3 0.05 0.05"/></geometry>
@@ -22,7 +28,10 @@
     </visual>
   </link>
 
-  <!-- Segundo eslabon movil, conectado al hombro. -->
+<!-- Segundo eslabón: brazo conectado al hombro.
+      Tiene una longitud de 0.3 m y una sección transversal cuadrada de 0.05 x 0.05 m.
+      Su geometría se desplaza 0.15 m sobre el eje X local para ubicar su origen en uno
+      de sus extremos. Se representa en color magenta. -->
   <link name="arm_link">
     <visual>
       <geometry><box size="0.3 0.05 0.05"/></geometry>
@@ -31,7 +40,10 @@
     </visual>
   </link>
 
-  <!-- Tercer eslabon movil, ubicado al final del brazo. -->
+<!-- Tercer eslabón: antebrazo.
+      Tiene una longitud de 0.3 m y una sección transversal cuadrada de 0.05 x 0.05 m.
+      Su geometría se desplaza 0.15 m sobre el eje X local para ubicar su origen en uno de sus extremos.
+      Es el último eslabón del manipulador y se representa en color amarillo. -->
   <link name="forearm_link">
     <visual>
       <geometry><box size="0.3 0.05 0.05"/></geometry>
@@ -40,11 +52,14 @@
     </visual>
   </link>
 
+  <!-- ================= Descripción de las juntas ================= -->
   <!-- JUNTAS: conectan los eslabones y definen su movimiento.
        Las tres son revolutas y giran alrededor del eje local Z. -->
 
-  <!-- Hombro: conecta la base con el primer eslabon.
-       origin establece la posicion y orientacion de la junta. -->
+  <!-- Primera junta: hombro.
+     Conecta la base con el hombro y permite el giro alrededor del eje Z local.
+     Su origen coincide con el de la base y su sistema de coordenadas se gira 
+     90 grados alrededor de X para orientar el movimiento en el plano XZ de la base.-->
   <joint name="shoulder_joint" type="revolute">
     <parent link="base_link"/>
     <child link="shoulder_link"/>
@@ -53,8 +68,11 @@
     <origin rpy="1.57 0 0" xyz="0 0 0"/>
   </joint>
 
-  <!-- Segunda junta: conecta el hombro con el brazo, a 0.3 m
-       sobre el eje X del eslabon padre. -->
+  <!-- Segunda junta: brazo.
+     Conecta el hombro con el brazo y permite el giro alrededor de Z local.
+     Su origen se desplaza 0.3 m sobre el eje X local del hombro, sin una 
+     rotación inicial adicional. Mantiene los mismos límites que la primera junta. -->
+    <parent link="shoulder_link"/>
   <joint name="arm_joint" type="revolute">
     <parent link="shoulder_link"/>
     <child link="arm_link"/>
@@ -63,8 +81,10 @@
     <origin xyz="0.3 0 0" rpy="0 0 0"/>
   </joint>
 
-  <!-- Tercera junta: conecta el brazo con el antebrazo.
-       Al no especificar rpy, la orientacion relativa es la identidad. -->
+  <!-- Tercera junta: antebrazo.
+     Conecta el brazo con el antebrazo y permite el giro alrededor de Z local.
+     Su origen se desplaza 0.3 m sobre el eje X local del brazo, sin una rotación
+    inicial adicional. Mantiene los mismos límites que las juntas anteriores. -->
   <joint name="forearm_joint" type="revolute">
     <parent link="arm_link"/>
     <child link="forearm_link"/>

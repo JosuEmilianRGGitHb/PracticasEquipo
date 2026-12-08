@@ -1,17 +1,23 @@
+<!-- Descripción del robot RRR mediante macros de Xacro
+     y modelos tridimensionales en formato STL. -->
 <robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- PROPIEDADES: parametros reutilizables. La propiedad pkg
-       identifica el paquete ROS que contiene las mallas STL. -->
+  <!-- ==================== PROPIEDADES ==================== -->
+
+  <!--Parametros reutilizables. La propiedad pkg
+      identifica el paquete ROS que contiene el STL.  -->
   <xacro:property name="length" value="0.3"/>
   <xacro:property name="width" value="0.05"/>
   <xacro:property name="pkg" value="robot_description"/>
 
-  <!-- MATERIALES: colores RGBA para diferenciar visualmente links. -->
+  <!-- ==================== MATERIALES ==================== -->
+  <!-- Definición de los colores de la base y los eslabones.-->
   <material name="black"><color rgba="0 0 0 1"/></material>
   <material name="cyan"><color rgba="0 1 1 1"/></material>
   <material name="magenta"><color rgba="1 0 1 1"/></material>
   <material name="yellow"><color rgba="1 1 0 1"/></material>
 
+  <!-- ====================== MACROS ====================== -->
   <!-- MACROS PARA ESLABONES: se ofrecen dos alternativas de geometria.
        La primera crea una caja; la segunda carga una malla 3D externa. -->
 
@@ -28,9 +34,11 @@
   </xacro:macro>
 
   <!-- Plantilla para un link representado por una malla STL.
-       mesh es el nombre del archivo; pkg determina el paquete.
-       package:// permite localizar el recurso dentro del paquete
-       robot_description, en su subdirectorio meshes. -->
+       La forma y las dimensiones de la geometría provienen del archivo 
+       STL. package:// permite localizar el recurso dentro del paquete, 
+       pkg determina el paquete, mesh es el nombre del archivo. 
+       La posición y orientación de la geometría  se definen respecto al 
+       sistema de coordenadas local del eslabón. -->
   <xacro:macro name="link_mesh_macro" params="name box:='0 0 0' xyz:='0 0 0' rpy:='0 0 0' material:='black' mesh">
     <link name="${name}">
       <visual>
