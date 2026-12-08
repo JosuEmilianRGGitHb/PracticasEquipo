@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 
-# LaunchDescription agrupa las acciones que se ejecutaran al iniciar
+# LaunchDescription agrupa las acciones que se ejecutarán al iniciar
 # este archivo launch.
 from launch import LaunchDescription
 
 # Node permite declarar los nodos de ROS 2 que se desean iniciar.
 from launch_ros.actions import Node
 
-# Obtiene la ruta de instalacion de un paquete de ROS 2.
+# Obtiene la ruta de instalación de un paquete de ROS 2.
 from ament_index_python import get_package_share_directory
 
-# Command permite ejecutar Xacro para procesar la descripcion del robot.
+# Command permite ejecutar Xacro para procesar la descripción del robot.
 from launch.substitutions import Command
 
-# Define explicitamente el tipo del parametro que recibira el nodo.
+# Define explícitamente el tipo del parámetro que recibirá el nodo.
 from launch_ros.parameter_descriptions import ParameterValue
 
 
@@ -24,7 +24,7 @@ def generate_launch_description():
   publicar referencias articulares y visualizar el robot RRR.
   """
 
-  # Localiza el paquete que contiene el URDF y la configuracion de RViz.
+  # Localiza el paquete que contiene el URDF y la configuración de RViz.
   description_path = get_package_share_directory(
     "robot_description"
   )
@@ -35,7 +35,7 @@ def generate_launch_description():
   rviz_path = description_path + "/rviz/rviz.conf.rviz"
 
   # Procesa el archivo URDF mediante Xacro y prepara el resultado
-  # como una cadena de texto para el parametro robot_description.
+  # como una cadena de texto para el parámetro robot_descriptión.
   urdf_xacro = Command(["xacro ", urdf_path])
   urdf_param = {
     "robot_description":
@@ -43,8 +43,8 @@ def generate_launch_description():
   }
 
   # ==================== NODOS ====================
-  # Nodo de RViz: abre la visualizacion del robot y carga
-  # la configuracion indicada en rviz_path.
+  # Nodo de RViz: abre la visualización del robot y carga
+  # la configuración indicada en rviz_path.
   rviz_node = Node(
     package="rviz2",
     executable="rviz2",
@@ -70,7 +70,7 @@ def generate_launch_description():
 
   # Nodo de hardware: inicia el ejecutable robot_hardware el cual
   # simula el movimiento de las juntas. Su comportamiento
-  # concreto depende de la implementacion de ese nodo.
+  # concreto depende de la implementación de ese nodo.
   hardware_node = Node(
     package="robot_hardware",
     executable="robot_hardware"

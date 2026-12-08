@@ -1,40 +1,40 @@
 #!/usr/bin/env python3
 
-# LaunchDescription agrupa las acciones que se ejecutaran al iniciar
+# LaunchDescription agrupa las acciones que se ejecutarán al iniciar
 # este archivo launch.
 from launch import LaunchDescription
 
 # Node permite declarar los nodos de ROS 2 que se desean iniciar.
 from launch_ros.actions import Node
 
-# Obtiene la ruta de instalacion de un paquete de ROS 2.
+# Obtiene la ruta de instalación de un paquete de ROS 2.
 from ament_index_python import get_package_share_directory
 
-# Command permite ejecutar Xacro para procesar la descripcion del robot.
+# Command permite ejecutar Xacro para procesar la descripción del robot.
 from launch.substitutions import Command
 
-# Define explicitamente el tipo del parametro que recibira el nodo.
+# Define explícitamente el tipo del parámetro que recibirá el nodo.
 from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
   """
-  Configura e inicia la visualizacion del robot RRR en RViz,
+  Configura e inicia la visualización del robot RRR en RViz,
   incluyendo una interfaz para modificar manualmente sus juntas.
   """
 
-  # Localiza el paquete que contiene el URDF y la configuracion de RViz.
+  # Localiza el paquete que contiene el URDF y la configuración de RViz.
   description_path = get_package_share_directory(
     "robot_description"
   )
 
-  # Construye las rutas a la descripcion del robot y a la configuracion
-  # que RViz utilizara al iniciar.
+  # Construye las rutas a la descripción del robot y a la configuración
+  # que RViz utilizará al iniciar.
   urdf_path = description_path + "/urdf/robot_rrr.urdf"
   rviz_path = description_path + "/rviz/rviz.conf.rviz"
 
   # Procesa el archivo URDF mediante Xacro. El resultado se prepara
-  # como una cadena de texto para el parametro robot_description.
+  # como una cadena de texto para el parámetro robot_description.
   urdf_xacro = Command(["xacro ", urdf_path])
   # Crea un diccionario de parámetros que contiene la descripción
   # URDF del robot como texto
@@ -45,15 +45,15 @@ def generate_launch_description():
 
   # ==================== NODOS ====================
 
-  # Nodo de RViz: abre la herramienta de visualizacion y carga
-  # el archivo de configuracion especificado mediante el argumento -d.
+  # Nodo de RViz: abre la herramienta de visualización y carga
+  # el archivo de configuración especificado mediante el argumento -d.
   rviz_node = Node(
     package="rviz2",
     executable="rviz2",
     arguments=["-d", rviz_path]
   )
 
-  # Robot State Publisher: recibe la descripcion del robot y publica
+  # Robot State Publisher: recibe la descripción del robot y publica
   # las transformaciones entre los eslabones a partir de los estados
   # de las juntas.
   robot_description_node = Node(

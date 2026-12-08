@@ -2,7 +2,7 @@
 
     <!-- =====================================================
        DESCRIPCIÓN DE LOS ESLABONES:
-       Cada link representa una pieza rigida del robot.
+       Cada link (eslabón) representa una pieza rigida del robot.
        La geometria visual define su forma, dimensiones y apariencia.
     ===================================================== -->
 
